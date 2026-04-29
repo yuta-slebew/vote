@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+<link rel="stylesheet" href="vote.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <span class="menu">☰</span>
+  <h2>E-VOTING</h2>
+  <div class="user">Nama Lengkap</div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <ul>
+    <li class="active">Dashboard</li>
+    <li>Voting</li>
+    <li>Riwayat Voting</li>
+    <li>Profil</li>
+    <li>Logout</li>
+  </ul>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+  <h2>Hallo!</h2>
+  <p>Pilih Kategori Voting.</p>
+
+  <div class="card-container">
+    <!-- MPK -->
+    <div class="card">
+      <h3>VOTING KETUA MPK</h3>
+      <p>Pemilihan Ketua MPK Periode 2026/2027</p>
+      <button onclick="mulaiVoting('mpk')">Mulai Voting</button>
+    </div>
+
+    <!-- OSIS -->
+    <div class="card">
+      <h3>VOTING KETUA OSIS</h3>
+      <p>Pemilihan Ketua OSIS Periode 2026/2027</p>
+      <button onclick="mulaiVoting('osis')">Mulai Voting</button>
+    </div>
+  </div>
+
+  <div class="info">
+    <b>Perhatian!</b><br>
+    Pastikan Anda memilih sesuai dengan hati nurani.
+  </div>
+</div>
+
+<script>
+function mulaiVoting(jenis){
+  window.location.href = "voting.html?jenis=" + jenis;
+}
+</script>
+
+</body>
+</html>

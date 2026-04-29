@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>E-Voting Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- LEFT -->
+  <div class="left">
+    <h2>SMK BINA PUTRA MANDIRI</h2>
+    <h1>E-VOTING</h1>
+    <p>Pemilihan Ketua MPK & OSIS<br>Periode 2026/2027</p>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <h2>LOGIN VOTERS</h2>
+    <p>Masukkan Username dan Password</p>
+
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+
+    <button onclick="login()">LOGIN</button>
+
+    <p>Pilih Role</p>
+    <div class="role">
+      <button>GURU</button>
+      <button>ADMIN</button>
+      <button>SISWA</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function login(){
+  window.location.href = "dasboard.html";
+}
+</script>
+
+</body>
+</html>
