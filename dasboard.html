@@ -1,61 +1,382 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <title>Dashboard</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E-Voting SMK Bina Putra Mandiri</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #2e3192;
+      --navy-light: #3d42b0;
+      --sidebar-active: #7b7ec9;
+      --sidebar-bg: #f0f0f5;
+      --bg: #e8e8ee;
+      --white: #ffffff;
+      --text-dark: #1a1a2e;
+      --text-gray: #555;
+      --card-shadow: 0 4px 20px rgba(46,49,146,0.10);
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── TOP NAV ── */
+    .topnav {
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      height: 72px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topnav-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      background: var(--navy);
+      border-radius: 2px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-gray);
+      font-weight: 600;
+    }
+
+    .topnav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .user-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #eef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--navy);
+    }
+    .user-icon svg { color: var(--navy); }
+
+    .user-info { text-align: right; }
+    .user-info .name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .user-info .nipd {
+      font-size: 0.78rem;
+      color: var(--text-gray);
+      font-weight: 600;
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: flex;
+      flex: 1;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 240px;
+      background: var(--sidebar-bg);
+      padding: 18px 0;
+      min-height: calc(100vh - 72px);
+      flex-shrink: 0;
+    }
+
+    .sidebar nav a {
+      display: block;
+      padding: 16px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-decoration: none;
+      border-radius: 0;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+
+    .sidebar nav a.active {
+      background: var(--sidebar-active);
+      color: var(--white);
+    }
+
+    .sidebar nav a:hover:not(.active) {
+      background: #ddddf0;
+    }
+
+    /* ── MAIN ── */
+    .main {
+      flex: 1;
+      padding: 36px 40px 40px 40px;
+    }
+
+    .greeting h2 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .greeting p {
+      font-size: 1rem;
+      color: var(--text-gray);
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+
+    /* ── CARDS ── */
+    .cards {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: var(--card-shadow);
+      padding: 36px 36px 32px 36px;
+      flex: 1;
+      min-width: 260px;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 32px rgba(46,49,146,0.18);
+    }
+
+    .card-logo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(46,49,146,0.25);
+    }
+
+    .card-logo svg {
+      width: 62px;
+      height: 62px;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .card .desc {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .btn-vote {
+      width: 100%;
+      padding: 14px 0;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: background 0.18s, transform 0.12s;
+    }
+
+    .btn-vote:hover {
+      background: var(--navy-light);
+      transform: scale(1.02);
+    }
+
+    /* ── NOTICE ── */
+    .notice {
+      background: var(--navy);
+      border-radius: 14px;
+      padding: 22px 32px;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .notice .notice-title {
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .notice .notice-text {
+      font-size: 0.93rem;
+      font-weight: 500;
+      opacity: 0.92;
+    }
+  </style>
 </head>
 <body>
 
-<div style="display:flex;">
-
-  <!-- Sidebar -->
-  <div style="width:200px; background:#eee; height:100vh; padding:20px;">
-    <h3>Menu</h3>
-    <p>Dashboard</p>
-    <p>Voting</p>
-    <p>Riwayat</p>
-    <p>Profil</p>
-    <p>Logout</p>
-  </div>
-
-  <!-- Content -->
-  <div style="padding:30px; flex:1;">
-    <h2>Hallo!</h2>
-    <p>Pilih Kategori Voting</p>
-
-    <div style="display:flex; gap:20px;">
-
-      <!-- Card MPK -->
-      <div style="background:#f5f5f5; padding:20px; border-radius:15px;">
-        <h3>VOTING KETUA MPK</h3>
-        <p>Periode 2026/2027</p>
-        <button onclick="voteMPK()">Mulai Voting</button>
+  <!-- TOP NAV -->
+  <header class="topnav">
+    <div class="topnav-left">
+      <div class="hamburger" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
       </div>
-
-      <!-- Card OSIS -->
-      <div style="background:#f5f5f5; padding:20px; border-radius:15px;">
-        <h3>VOTING KETUA OSIS</h3>
-        <p>Periode 2026/2027</p>
-        <button onclick="voteOSIS()">Mulai Voting</button>
+      <div class="brand">
+        <h1>E-VOTING</h1>
+        <p>SMK Bina Putra Mandiri</p>
       </div>
-
     </div>
+    <div class="topnav-right">
+      <div class="user-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2e3192" stroke-width="2">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7"/>
+        </svg>
+      </div>
+      <div class="user-info">
+        <div class="name">Nama Lengkap</div>
+        <div class="nipd">NIPD: 2425100--</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <nav>
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">Voting</a>
+        <a href="#">Riwayat Voting</a>
+        <a href="#">Profil</a>
+        <a href="#">Logout</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <div class="greeting">
+        <h2>Hallo!</h2>
+        <p>Pilih Kategori Voting.</p>
+      </div>
+
+      <div class="cards">
+
+        <!-- Card MPK -->
+        <div class="card">
+          <div class="card-logo">
+            <!-- MPK Shield Icon -->
+            <svg viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="31" cy="31" rx="26" ry="26" fill="#fff" fill-opacity="0.12"/>
+              <path d="M31 10 L50 20 L50 36 C50 46 40 54 31 57 C22 54 12 46 12 36 L12 20 Z" fill="white" fill-opacity="0.18" stroke="white" stroke-width="1.5"/>
+              <!-- Leaf / feather -->
+              <path d="M25 38 Q31 22 42 18" stroke="#a8e063" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M25 38 Q28 30 38 22" stroke="#a8e063" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="31" cy="33" r="4" fill="#fff" fill-opacity="0.85"/>
+              <text x="27" y="36.5" font-size="5" fill="#2e3192" font-weight="900" font-family="Nunito,sans-serif">MPK</text>
+            </svg>
+          </div>
+          <h3>VOTING KETUA MPK</h3>
+          <div class="desc">Pemilihan Ketua MPK<br/>Periode 2026/2027</div>
+          <button class="btn-vote" onclick="alert('Mulai Voting Ketua MPK')">Mulai Voting</button>
+        </div>
+
+        <!-- Card OSIS -->
+        <div class="card">
+          <div class="card-logo">
+            <!-- OSIS Icon -->
+            <svg viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="31" cy="31" rx="26" ry="26" fill="#fff" fill-opacity="0.12"/>
+              <path d="M31 10 L50 20 L50 36 C50 46 40 54 31 57 C22 54 12 46 12 36 L12 20 Z" fill="white" fill-opacity="0.15" stroke="white" stroke-width="1.5"/>
+              <!-- Crown / star shape -->
+              <polygon points="31,16 33.5,24 42,24 35.5,29 38,37 31,32 24,37 26.5,29 20,24 28.5,24" fill="#f5c842" stroke="#f5c842" stroke-width="0.5"/>
+              <circle cx="31" cy="40" r="3.5" fill="white" fill-opacity="0.9"/>
+              <text x="26.5" y="43" font-size="4.5" fill="#2e3192" font-weight="900" font-family="Nunito,sans-serif">OSIS</text>
+            </svg>
+          </div>
+          <h3>VOTING KETUA OSIS</h3>
+          <div class="desc">Pemilihan Ketua OSIS<br/>Periode 2026/2027</div>
+          <button class="btn-vote" onclick="alert('Mulai Voting Ketua OSIS')">Mulai Voting</button>
+        </div>
+
+      </div>
+
+      <!-- NOTICE -->
+      <div class="notice">
+        <div class="notice-title">Perhatian!</div>
+        <div class="notice-text">Pastikan Anda memilih sesuia dengan hati nurani. Suara Anda sangat berarti!</div>
+      </div>
+    </main>
 
   </div>
 
-</div>
+  <script>
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      sb.style.display = sb.style.display === 'none' ? 'block' : (sb.style.display === 'block' ? 'none' : 'none');
+    }
 
-<!-- SCRIPT -->
-<script>
-function voteMPK(){
-  window.location.href = "vote-mpk.html";
-}
-
-function voteOSIS(){
-  window.location.href = "vote-osis.html";
-}
-</script>
+    // Sidebar nav active state
+    document.querySelectorAll('.sidebar nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.sidebar nav a').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
 
 </body>
 </html>

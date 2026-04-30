@@ -2,59 +2,84 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Dashboard</title>
+<title>E-Voting</title>
 <link rel="stylesheet" href="vote.css">
 </head>
+
 <body>
 
-<!-- NAVBAR -->
-<div class="navbar">
-  <span class="menu">☰</span>
-  <h2>E-VOTING</h2>
-  <div class="user">Nama Lengkap</div>
+<div class="header">
+  <div class="menu">☰</div>
+  <div>
+    <div class="title">E-VOTING</div>
+    <div class="sub">SMK Bina Putra Mandiri</div>
+  </div>
 </div>
 
-<!-- SIDEBAR -->
-<div class="sidebar">
-  <ul>
-    <li class="active">Dashboard</li>
-    <li>Voting</li>
-    <li>Riwayat Voting</li>
-    <li>Profil</li>
-    <li>Logout</li>
-  </ul>
-</div>
+<div class="container">
+  <a href="#" class="back">← Kembali Ke Dashboard</a>
 
-<!-- CONTENT -->
-<div class="content">
-  <h2>Hallo!</h2>
-  <p>Pilih Kategori Voting.</p>
+  <h2>VOTING KETUA MPK (Periode 2026/2027)</h2>
+  <div class="desc">Pilih satu kandidat terbaik menurut Anda.</div>
 
-  <div class="card-container">
-    <!-- MPK -->
+  <div class="cards">
     <div class="card">
-      <h3>VOTING KETUA MPK</h3>
-      <p>Pemilihan Ketua MPK Periode 2026/2027</p>
-      <button onclick="mulaiVoting('mpk')">Mulai Voting</button>
+      <div class="nomor">1</div>
+      <div class="foto"></div>
+      <div class="nama">NAMA KANDIDAT</div>
+      <div class="visi">"mewujudkan mpk yang jujur, tegas, dan transparan dalam pengawasan."</div>
+      <button class="btn" onclick="pilih('Kandidat 1')">Pilih</button>
     </div>
 
-    <!-- OSIS -->
     <div class="card">
-      <h3>VOTING KETUA OSIS</h3>
-      <p>Pemilihan Ketua OSIS Periode 2026/2027</p>
-      <button onclick="mulaiVoting('osis')">Mulai Voting</button>
+      <div class="nomor">2</div>
+      <div class="foto"></div>
+      <div class="nama">NAMA KANDIDAT</div>
+      <div class="visi">"mewujudkan mpk yang jujur, tegas, dan transparan dalam pengawasan."</div>
+      <button class="btn" onclick="pilih('Kandidat 2')">Pilih</button>
+    </div>
+
+    <div class="card">
+      <div class="nomor">3</div>
+      <div class="foto"></div>
+      <div class="nama">NAMA KANDIDAT</div>
+      <div class="visi">"mewujudkan mpk yang jujur, tegas, dan transparan dalam pengawasan."</div>
+      <button class="btn" onclick="pilih('Kandidat 3')">Pilih</button>
     </div>
   </div>
+</div>
 
-  <div class="info">
-    <b>Perhatian!</b><br>
-    Pastikan Anda memilih sesuai dengan hati nurani.
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="close" onclick="tutup()">✖</div>
+    <div class="icon">❓</div>
+    <h3>KONFIRMASI PILIHAN</h3>
+    <p id="textModal"></p>
+
+    <div class="actions">
+      <button class="batal" onclick="tutup()">Batal</button>
+      <button class="ya" onclick="lanjut()">Ya, Pilih</button>
+    </div>
   </div>
 </div>
 
 <script>
-function mulaiVoting(jenis){
-  window.location.href = "voting.html?jenis=" + jenis;
+let pilihan = "";
+
+function pilih(nama) {
+  pilihan = nama;
+  document.getElementById("overlay").style.display = "flex";
+  document.getElementById("textModal").innerText =
+    "Apakah Anda yakin memilih " + nama + " sebagai ketua OSIS?";
+}
+
+function tutup() {
+  document.getElementById("overlay").style.display = "none";
+}
+
+function lanjut() {
+  window.location.href = "dashboard.html";
 }
 </script>
 
